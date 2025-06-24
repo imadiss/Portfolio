@@ -1,0 +1,105 @@
+.skill{
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    padding-left: 10px;
+
+}
+
+.skill:hover{
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.Domain{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.skills{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+.Domain h5{
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+    font-family: 'outfit';
+    font-size: 18px;
+    text-align: left;
+    padding-left: 0;
+    margin: 0;
+    min-width: 100px;
+}
+
+
+.skill hr{
+    border: none;
+    height: 10px;
+    border-radius: 10px;
+    background-color: #00BFFF;
+    margin: 0;
+    transform-origin: left;
+    animation: expandHr 1s ease-out ;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+@keyframes expandHr {
+    from{
+        transform: scaleX(0);
+    }
+
+    to{
+        transform: scaleX(1);
+    }
+}
+
+.skill p{
+    color: #ffffff;
+    font-family: 'outfit';
+    font-size: 15px;
+    text-align: left;
+    padding-left: 0;
+    margin: 0;
+    min-width: 150px;
+}
+
+.skills-title {
+    color: #00BFFF;
+    font-family: 'outfit';
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 50px;
+    text-decoration: underline;
+
+}
+
+@media(max-width:786px){
+    .skills{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20vw;
+    }
+
+    .skills-title{
+        font-size: 9vw;
+    }
+
+    .skill hr{
+        animation-range: entry 0% cover 40%;
+        height: 1.5vw;
+    }
+
+    .Domain h5{
+        font-size: 4vw;
+    }
+
+    .skill p{
+        font-size: 3vw;
+    }
+}

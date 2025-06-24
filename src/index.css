@@ -1,0 +1,11 @@
+body{
+  min-height: 100vh;
+  background-color: #000000;
+  padding: 20px;
+}
+
+
+
+html {
+  scroll-behavior: smooth;
+}

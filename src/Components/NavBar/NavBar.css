@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+.NavBar{
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-bottom: 180px;
+    background: linear-gradient(to right, #014257, #01a0c6);
+    box-shadow: 0 2px 8px black;
+}
+
+.NavBar ul{
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 5px;
+    width: 100%;
+}
+
+.pipe{
+    color: white;
+    font-family: 'outfit';
+    font-size: 15px;
+}
+
+.items{
+    cursor: pointer;
+    color: white;
+    border-radius: 15px;
+    transition: 0.5s;
+    font-family: 'outfit';
+    font-size: 17px;
+    
+}
+
+.Current{
+    cursor: pointer;
+    color: white;
+    border-radius: 15px;
+    transition: 0.5s;
+    font-family: 'outfit';
+    transform: scale(1.02);
+    background-color: 	#00BFFF;
+    padding: 8px 20px 0px 20px;
+}
+
+.NavBar a{
+    text-decoration: none;
+    color: white;
+}
+
+.my-logo{
+    height: 70px;
+    padding-top: 5px;
+}
+
+.menu-open{
+    display: none;
+}
+
+.menu-close{
+    display: none;
+}
+
+@media(max-width:768px) {
+    
+    .menu-open{
+        display: block;
+        height: 10vw;
+        cursor: pointer;
+        margin-top: 6vw;
+        margin-left: auto;
+        margin-right: 5vw;
+    }
+
+    .menu-close{
+        display: block;
+        height: 7vw;
+        margin-top: 6vw;
+        margin-left: auto;
+        margin-right: 5.5vw;
+        cursor: pointer;
+    }
+
+    .NavBar{
+        background: none;
+        box-shadow: none;
+        position: absolute;
+        justify-content: end;
+    }
+
+
+
+
+    .NavBar ul{
+        position: fixed;
+        display: none;
+        flex-direction: column;
+        align-items: start;
+        justify-content: start;
+        gap: 7vw;
+        margin-left: auto;
+        height: 100vh;
+        width: 30vh;
+        margin-top: 0;
+        top: 0;
+        margin-right: 0;
+        background: linear-gradient(to right, #014257, #01a0c6);
+        box-shadow: 0 2px 8px black;
+        transform: translateX(100%);
+        animation: slideLeft 0.4s ease-out forwards;
+    }
+
+    @keyframes slideLeft {
+        to{
+            transform: translateX(0%);
+        }
+    }
+
+    .NavBar li{
+        white-space: nowrap;
+    }
+
+    .pipe{
+        display: none;
+    }
+
+    .my-logo{
+        display: none;
+        margin-right: auto;
+        height: 10vw;
+    }
+
+    .items{
+        font-size: 5vw;
+        padding-left: 5vw;
+    }
+
+    .Current{
+        border-radius: 15px 0 15px 15px;
+        padding-right: 100vh;
+        font-size: 5vw;
+    }
+
+
+}
+
+

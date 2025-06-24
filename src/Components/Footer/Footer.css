@@ -1,0 +1,41 @@
+.footer h5{
+    color: #00BFFF;
+    font-family: 'outfit';
+    font-size: 35px;
+    margin-bottom: 0;
+    margin-top: 100px;
+    padding-bottom: 0;
+}
+
+.description{
+    color: white;
+    font-family: 'outfit';
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.rights {
+    color: white;
+    font-family: 'outfit';
+    font-size: 15px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media(max-width:768px) {
+    .footer{
+        margin-bottom: 0vw;
+    }
+
+    .footer h5{
+        font-size: 6vw;
+    }
+
+    .description{
+        font-size: 3vw;
+    }
+
+    .rights{
+        font-size: 3vw;
+    }
+}
