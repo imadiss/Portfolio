@@ -82,6 +82,8 @@
 
     .AboutMe p{
         font-size: 3vw;
+        padding-right: 0;
+        padding-left: 0;
     }
 
     .path{
@@ -103,7 +105,7 @@
     .arrow-bottom{
         display: block;
         margin-bottom: 3vw;
-        margin-top: 3vw;
+        margin-top: 0vw;
         font-size: 10vw;
         font-family: 'outfit';
         color: white;
