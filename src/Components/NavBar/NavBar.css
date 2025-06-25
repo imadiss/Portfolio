@@ -113,15 +113,34 @@
         margin-right: 0;
         background: linear-gradient(to right, #014257, #01a0c6);
         box-shadow: 0 2px 8px black;
-        transform: translateX(100%);
         animation: slideLeft 0.4s ease-out forwards;
     }
 
     @keyframes slideLeft {
+        from{
+            transform: translateX(100%);
+        }
+
         to{
             transform: translateX(0%);
         }
     }
+
+    .slideRight{
+        animation: slideRight 1s ease-out forwards;
+    }
+
+    @keyframes slideRight {
+        from {
+            transform: translateX(0%);
+        }
+
+        to{
+            transform: translateX(100%);
+        }
+    }
+
+
 
     .NavBar li{
         white-space: nowrap;
@@ -144,6 +163,7 @@
 
     .Current{
         border-radius: 15px 0 15px 15px;
+        padding-bottom: 10px;
         padding-right: 100vh;
         font-size: 5vw;
     }

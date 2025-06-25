@@ -11,14 +11,21 @@ const NavBar = () => {
     const menuRef = useRef()
 
     const ManageMenu = () =>{
+
         if(menuRef.current.style.display=="flex"){
-            menuRef.current.style.display="none"
-            document.getElementsByClassName("menu-open")[0].style.display="block"
+            menuRef.current.style.animation = "slideRight 0.5s ease-out forwards";
+
+            setTimeout(() => {
+                menuRef.current.style.display = "none";
+                menuRef.current.classList.remove("slideRight"); 
+                document.getElementsByClassName("menu-open")[0].style.display="block"
+            }, 500);
         }
 
         else{
             menuRef.current.style.display="flex"
             document.getElementsByClassName("menu-open")[0].style.display="none"
+            menuRef.current.style.animation = "slideLeft 0.5s ease-out forwards";
         }
     }
 
