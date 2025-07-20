@@ -63,7 +63,9 @@ function Projects() {
                     <img src={django} alt="" />
                     <img src={pandas} alt="" />
                     <img src={sklearn} alt="" />
-                    <img src={react} alt="" />
+                    <img src={html} alt="" />
+                    <img src={css} alt="" />
+                    <img src={js} alt="" />
                 </div>
             </div>
         </div>
