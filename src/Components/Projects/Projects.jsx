@@ -11,6 +11,7 @@ import html from '../../assets/images/HTML.png'
 import css from '../../assets/images/CSS.png'
 import js from '../../assets/images/js.png'
 import pandas from '../../assets/images/pandas.png'
+import react from '../../assets/images/react.png'
 
 function Projects() {
   return (
@@ -53,6 +54,16 @@ function Projects() {
                 <p>Designed and developed a desktop application using JavaFX for managing sales operations. Implemented features such as adding and deleting records, performing searches, generating sales statistics, exporting reports to PDF, and reading data from CSV files. This project strengthened my object-oriented programming skills and enhanced my experience with GUI development and file I/O in Java.</p>
                 <div className="logos">   
                     <img src={javafx} alt="" />
+                </div>
+            </div>
+            <div className="item">
+                <h5>Toxic Text Analyzer</h5>
+                <p>Built a Django-based web application to detect toxic comments and classify them into multiple categories such as toxic, obscene, insult, threat, and identity hate. Leveraged Scikit-learn and CatBoost for multi-label classification, using the all-MiniLM-L12-v2 transformer for high-quality text embeddings. Demonstrated strong skills in natural language processing, model evaluation, and full-stack web development.</p>
+                <div className='logos'>
+                    <img src={django} alt="" />
+                    <img src={pandas} alt="" />
+                    <img src={sklearn} alt="" />
+                    <img src={react} alt="" />
                 </div>
             </div>
         </div>
