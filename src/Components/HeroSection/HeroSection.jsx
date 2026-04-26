@@ -14,7 +14,7 @@ const HeroSection = () => {
         <p className='description-hero2'>I turn data into insights and ideas into clean, responsive web experiences.<br />
             Passionate about solving real-world problems with code and creativity.</p>
         <div className="resume">
-            <a href="../../../public/ASSAMI_Aimad_CV.pdf" download><button className="download-resume">Download my CV</button></a>
+            <a href="/ASSAMI_Aimad_CV.pdf" download><button className="download-resume">Download my CV</button></a>
         </div>
       </div>
     </section>
