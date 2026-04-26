@@ -1,94 +1,87 @@
 import React from 'react'
 import './Skills.css'
-
+import { Brain, Database, Server, Palette, HardDrive, Wrench, Code2 } from 'lucide-react'
 
 const Skills = () => {
+  const skillsData = [
+    {
+      category: "Data Science & AI",
+      icon: Brain,
+      skills: ["Pandas / NumPy", "Scikit-learn", "TensorFlow / CNNs", "NLP", "LangChain"],
+      color: "#FF6B6B"
+    },
+    {
+      category: "Data Engineering & Big Data",
+      icon: Database,
+      skills: ["PySpark", "Delta Lake / Lakehouse", "ETL Pipelines", "Data Warehousing"],
+      color: "#4ECDC4"
+    },
+    {
+      category: "Backend Development",
+      icon: Server,
+      skills: ["Spring Boot", "Spring MVC", "Django", "FastAPI", "Laravel", "Web Servlets", "EJB"],
+      color: "#95E1D3"
+    },
+    {
+      category: "Frontend",
+      icon: Palette,
+      skills: ["React JS", "Material UI (MUI)", "HTML / CSS / JS", "Bootstrap", "Tailwind CSS", "JSP", "JSF"],
+      color: "#F38181"
+    },
+    {
+      category: "Databases",
+      icon: HardDrive,
+      skills: ["MySQL", "PostgreSQL", "Vector DB (Chroma)"],
+      color: "#AA96DA"
+    },
+    {
+      category: "Tools & Platforms",
+      icon: Wrench,
+      skills: ["Git / GitHub", "Linux", "Power BI"],
+      color: "#FCBAD3"
+    },
+    {
+      category: "Programming Languages",
+      icon: Code2,
+      skills: ["Python", "Java", "JavaScript", "C", "PHP"],
+      color: "#00BFFF"
+    }
+  ];
+
   return (
-    <section id='Skills' className='SkillsScetion'>
-        <h5 className='skills-title'>Skills</h5>
-        <div className="skills">
-            <div className="Domain">
-                <h5>Data Science & Machine Learning</h5>
-                <div className="skill">
-                    <p>Pandas / NumPy</p>
-                    <hr style={{width: "50%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Scikit-learn</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Matplotlib / Seaborn</p>
-                    <hr style={{width: "45%"}}/>
-                </div>
+    <section id='Skills' className='skills-section'>
+      <h2 className='skills-title'>Skills & Expertise</h2>
+      
+      <div className='skills-grid'>
+        {skillsData.map((domain, index) => (
+          <div 
+            key={index} 
+            className='skill-card'
+            style={{animationDelay: `${index * 0.1}s`}}
+          >
+            <div className='card-header'>
+              <domain.icon className='category-icon' size={32} strokeWidth={2} />
+              <h3 className='category-title'>{domain.category}</h3>
             </div>
-
-            <div className="Domain">
-                <h5>Web Development</h5>
-                <div className="skill">
-                    <p>HTML / CSS</p>
-                    <hr style={{width: "50%"}}/>
-                </div>
-                <div className="skill">
-                    <p>React JS</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Django</p>
-                    <hr style={{width: "45%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Laravel</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
+            
+            <div className='skills-list'>
+              {domain.skills.map((skill, idx) => (
+                <span 
+                  key={idx} 
+                  className='skill-tag'
+                  style={{
+                    backgroundColor: `${domain.color}20`,
+                    borderColor: domain.color,
+                    animationDelay: `${(index * 0.1) + (idx * 0.05)}s`
+                  }}
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-
-            <div className="Domain">
-                <h5>Programming Languages</h5>
-                <div className="skill">
-                    <p>Python</p>
-                    <hr style={{width: "50%"}}/>
-                </div>
-                <div className="skill">
-                    <p>JavaScript</p>
-                    <hr style={{width: "35%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Php</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-                <div className="skill">
-                    <p>C</p>
-                    <hr style={{width: "50%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Java</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-            </div>
-            <div className="Domain">
-                <h5>Tools</h5>
-                <div className="skill">
-                    <p>Linux</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-                <div className="skill">
-                    <p>Git / Github</p>
-                    <hr style={{width: "50%"}}/>
-                </div>
-            </div>
-            <div className="Domain">
-                <h5>Databases</h5>
-                <div className="skill">
-                    <p>MySQL</p>
-                    <hr style={{width: "40%"}}/>
-                </div>
-                <div className="skill">
-                    <p>PostgreSQL</p>
-                    <hr style={{width: "30%"}}/>
-                </div>
-            </div>
-        </div>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
