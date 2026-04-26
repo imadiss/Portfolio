@@ -7,37 +7,37 @@ const Skills = () => {
     {
       category: "Data Science & AI",
       icon: Brain,
-      skills: ["Pandas / NumPy", "Scikit-learn", "TensorFlow / CNNs", "NLP", "LangChain"],
+      skills: ["Pandas / NumPy", "Scikit-learn", "TensorFlow / CNNs", "NLP", "LangChain", "Transformers", "Fine tuning"],
       color: "#FF6B6B"
     },
     {
       category: "Data Engineering & Big Data",
       icon: Database,
-      skills: ["PySpark", "Delta Lake / Lakehouse", "ETL Pipelines", "Data Warehousing"],
+      skills: ["PySpark", "Delta Lake / Lakehouse", "ETL Pipelines", "Data Warehousing", "Hadoop"],
       color: "#4ECDC4"
     },
     {
       category: "Backend Development",
       icon: Server,
-      skills: ["Spring Boot", "Spring MVC", "Django", "FastAPI", "Laravel", "Web Servlets", "EJB"],
+      skills: ["Spring Boot", "Spring MVC", "Django", "FastAPI", "Laravel", "Web Servlets", "EJB", "Node.js", "Express.js"],
       color: "#95E1D3"
     },
     {
       category: "Frontend",
       icon: Palette,
-      skills: ["React JS", "Material UI (MUI)", "HTML / CSS / JS", "Bootstrap", "Tailwind CSS", "JSP", "JSF"],
+      skills: ["React JS", "Material UI (MUI)", "Angular JS", "HTML / CSS / JS", "Bootstrap", "Tailwind CSS", "JSP", "JSF"],
       color: "#F38181"
     },
     {
       category: "Databases",
       icon: HardDrive,
-      skills: ["MySQL", "PostgreSQL", "Vector DB (Chroma)"],
+      skills: ["MySQL", "PostgreSQL", "MongoDB", "Vector DB (Chroma)"],
       color: "#AA96DA"
     },
     {
       category: "Tools & Platforms",
       icon: Wrench,
-      skills: ["Git / GitHub", "Linux", "Power BI"],
+      skills: ["Git / GitHub", "Linux", "Power BI", "Docker", "Cloud (AWS/GCP/Azure)"],
       color: "#FCBAD3"
     },
     {
