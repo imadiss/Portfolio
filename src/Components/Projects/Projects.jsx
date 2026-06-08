@@ -21,7 +21,9 @@ import react from '../../assets/images/react.png'
 import spark from '../../assets/images/spark.png'
 import delta from '../../assets/images/delta.png'
 import powerbi from '../../assets/images/powerbi.png'
-
+import pytorch from '../../assets/images/pytorch.png'
+import huggingface from '../../assets/images/huggingface.png'
+import hadoop from '../../assets/images/hadoop.png'
 
 
 function Projects() {
@@ -138,6 +140,43 @@ function Projects() {
             <img src={powerbi} alt="Power BI" title="Power BI" />
         </div>
        </div>
+
+       <div className="item">
+        <h5>Masked / Unmasked Face Detection (CBAM CNN)</h5>
+        <p>
+          Built a face recognition system using a CNN architecture designed from scratch in PyTorch, enhanced with CBAM (Convolutional Block Attention Module) to improve feature extraction by focusing on the most informative spatial and channel regions. The model generates discriminative embeddings for identity recognition from an enrolled dataset and performs classification between masked and unmasked faces under real-world conditions.
+        </p>
+        <div className="logos">
+          <img src={python} alt="Python" title="Python" />
+          <img src={pytorch} alt="PyTorch" title="PyTorch" />
+          <img src={opencv} alt="OpenCV" title="OpenCV" />
+        </div>
+      </div>
+
+        <div className="item">
+          <h5>Darija Text Summarization</h5>
+          <p>
+            Developed an NLP pipeline for automatic text summarization in Darija by collecting and cleaning raw data through web scraping and preprocessing techniques. Fine-tuned Transformer-based models from Hugging Face to generate coherent and context-aware summaries in Moroccan dialect, improving performance through experimentation on tokenization strategies, dataset balancing, and model optimization.
+          </p>
+          <div className="logos">
+            <img src={python} alt="Python" title="Python" />
+            <img src={huggingface} alt="Hugging Face" title="Hugging Face" />
+            <img src={pytorch} alt="PyTorch" title="PyTorch" />
+          </div>
+        </div>
+
+        <div className="item">
+          <h5>Hadoop Cluster Data Processing (Distributed Big Data System)</h5>
+          <p>
+            Designed and deployed a Hadoop cluster composed of one master node and two slave nodes to process large-scale datasets in a distributed environment. Implemented MapReduce-based data processing workflows to extract statistical insights from large files, followed by aggregation and transformation steps. Performed analytical processing to generate KPIs and built visual dashboards for data interpretation and decision-making.
+          </p>
+          <div className="logos">
+            <img src={hadoop} alt="Hadoop" title="Hadoop" />
+            <img src={python} alt="Python" title="Python" />
+            <img src={powerbi} alt="Power BI" title="Power BI" />
+          </div>
+        </div>
+        
        </div>
 
 
