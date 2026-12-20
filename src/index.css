@@ -42,8 +42,21 @@ a {color:inherit;text-decoration:none}
 button,input,textarea {font:inherit;color:inherit}
 button {border:0;background:none;cursor:pointer;padding:0}
 svg {flex-shrink:0;display:block}
-a,button {transition:color .18s,background-color .18s}
 :focus-visible {outline:3px solid #d6451d;outline-offset:4px}
 ::selection {background:#ffc9b7;color:#181917}
 body:has(dialog[open]) {overflow:hidden}
-@media(prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+@keyframes rise-in {
+  from {opacity:0;transform:translateY(8px)}
+}
+@keyframes fade-in {
+  from {opacity:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth;--ease-out:cubic-bezier(.22,.75,.32,1)}
+  a,button {transition:color .16s,background-color .16s,border-color .16s,transform .16s var(--ease-out)}
+  .btn:active,button:enabled:active:not(.card),.cv-role a:active {transform:scale(.97)}
+  .actions svg,.text-link svg,.social svg {transition:transform .2s var(--ease-out)}
+  .actions .primary:is(:hover,:focus-visible) svg {transform:translateY(3px)}
+  .text-link:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+  .social a:is(:hover,:focus-visible) svg {transform:translateY(-2px)}
+}

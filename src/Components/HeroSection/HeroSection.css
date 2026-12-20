@@ -15,6 +15,12 @@ h1 span {color:var(--accent)}
 .details {margin-top:32px;gap:22px}
 .details span {border-left:1px solid var(--line);padding-left:22px;gap:7px;font-size:14px;color:var(--muted)}
 .landscape {width:105%;margin-left:-2%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+  .bio {animation:rise-in .34s var(--ease-out)}
+  .landscape {animation:fade-in .48s ease-out}
+  .landscape .sun {animation:sunrise .6s var(--ease-out)}
+  @keyframes sunrise {from {transform:translateY(14px)}}
+}
 @media(max-width:800px){
   .intro {grid-template-columns:1fr;padding:48px 0 26px;gap:28px}
   h1 {font-size:clamp(40px,12.5vw,77px);margin:20px 0 8px}

@@ -6,7 +6,14 @@ header {position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1p
 nav {gap:clamp(23px,2.7vw,42px);font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--muted)}
 nav a {position:relative;padding:12px 0}
 nav a:hover,nav [aria-current] {color:var(--ink)}
-nav [aria-current]:after {content:"";position:absolute;bottom:2px;height:2px;left:0;right:0;background:var(--accent)}
+nav a:after {content:"";position:absolute;bottom:2px;height:2px;left:0;right:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
+nav a:is([aria-current],:hover,:focus-visible):after {transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+  nav a:after {transition:transform .2s var(--ease-out)}
+  nav.open {animation:fade-in .16s ease-out}
+  .theme-switch svg {animation:turn-in .25s var(--ease-out)}
+  @keyframes turn-in {from {opacity:.4;transform:rotate(-30deg) scale(.8)}}
+}
 .menu {display:none}
 .nav-actions {display:flex;align-items:center;gap:12px}
 .theme-switch,.lang-switch {display:grid;place-items:center;width:41px;height:41px;border-radius:50%;border:1px solid var(--line)}

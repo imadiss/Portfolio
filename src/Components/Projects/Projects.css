@@ -7,9 +7,7 @@
 .art {width:100%;height:auto;background:var(--tint);border-radius:12px}
 .card-copy {display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 2px 0;width:100%;flex:1}
 .card strong {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:clamp(20px,1.8vw,25px);letter-spacing:-.045em}
-.card strong svg {transition:transform .2s}
-.card:hover strong {color:var(--link)}
-.card:hover strong svg {transform:translate(2px,-2px)}
+.card:is(:hover,:focus-visible) strong {color:var(--link)}
 .card-summary {font-size:16px;color:var(--muted);line-height:1.55;letter-spacing:-.01em;flex:1}
 .technologies {display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .technologies span {background:var(--panel);color:var(--muted);border-radius:5px;padding:4px 8px;font:12px/1.35 Consolas,monospace}
@@ -28,8 +26,17 @@ dialog article {--pad:clamp(24px,4vw,42px);padding:0 var(--pad) var(--pad)}
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){
   .project-progress {transition:width .2s ease-out}
-  dialog[open] {animation:open-project .18s ease-out}
-  @keyframes open-project {from {opacity:0;transform:translateY(8px)}}
+  dialog[open] {animation:rise-in .2s var(--ease-out)}
+  dialog[open]::backdrop {animation:fade-in .18s ease-out}
+  .card {animation:fade-in .22s ease-out}
+  .card strong {transition:color .16s}
+  .card strong svg {transition:transform .2s var(--ease-out)}
+  .card:focus-visible strong svg {transform:translate(2px,-2px)}
+  @media(hover:hover) and (pointer:fine){
+    .card:hover {transform:translateY(-3px)}
+    .card:hover strong svg {transform:translate(2px,-2px)}
+    .card:active {transform:translateY(-1px)}
+  }
 }
 @media(max-width:480px){
   .project-bar {padding:9px 12px}

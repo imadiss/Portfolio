@@ -18,7 +18,7 @@ function Landscape(){
       <mask id="edges"><rect width="606" height="414" fill="url(#fade)"/></mask>
     </defs>
     <rect x="17" y="17" width="566" height="380" fill="url(#dots)" opacity=".7"/>
-    <circle cx="391" cy="119" r="101" fill="var(--accent)"/>
+    <circle className="sun" cx="391" cy="119" r="101" fill="var(--accent)"/>
     <g mask="url(#edges)" stroke="var(--ink)" strokeWidth="1.12" strokeLinejoin="round" fill="var(--paper)">
       {paths.map((d,i)=><path key={i} d={d} />)}
     </g>
