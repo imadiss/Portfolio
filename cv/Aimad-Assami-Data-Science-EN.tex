@@ -1,0 +1,21 @@
+\newcommand{\englishCV}{}
+\newcommand{\role}{Data Scientist}
+\newcommand{\profile}{Fourth-year engineering student seeking a data science internship starting \textbf{5 April 2027}. I build and evaluate models for fraud detection, multilingual text analysis and recommendation. I compare models using metrics that reflect class imbalance and the consequences of missed cases and false alarms.}
+\newcommand{\skills}{
+\skill{Programming}{Python, pandas, NumPy, SciPy, SQL, PostgreSQL}
+\skill{Modeling}{Logistic regression, SVMs, random forests, XGBoost, CatBoost, clustering, PyTorch}
+\skill{Evaluation}{Stratified cross-validation, GridSearchCV, precision, recall, F1, ROC AUC, MLflow}
+\skill{Natural language processing}{TF-IDF, Word2Vec, FastText, Sentence-Transformers, LDA, BERTopic}
+\skill{Tools}{scikit-learn, imbalanced-learn, Jupyter, Streamlit, Plotly, Git, Docker}}
+\newcommand{\experience}{
+\point{Explored OFOQY’s data and built a course recommendation engine using profile similarity, academic requirements, distance and budget.}
+\point{Iteratively tuned the four weights to improve ranking relevance. Kept the scores deterministic and auditable, then generated natural-language explanations with LangGraph.}
+\point{Served rankings through FastAPI and recorded requests and recommendations in PostgreSQL.}}
+\newcommand{\projects}{
+\project{Credit card fraud detection}{Python, scikit-learn, XGBoost, SMOTE, MLflow, Streamlit}{Compared logistic regression, random forests and XGBoost on imbalanced transaction data. XGBoost detected 85 of 98 fraud cases on the test set, with 87\% recall, 59\% precision and a ROC AUC of 0.98.}
+\point{Analyzed feature importance and built a Streamlit interface with three risk levels and CSV upload.}
+\vspace{5pt}
+\project{Multilingual sentiment analysis and review recommendation}{Python, scikit-learn, Sentence-Transformers, BERTopic, MLflow}{Compared five text representations for English, French and Moroccan Darija reviews. Tuned three classifiers with stratified cross-validation and used an ablation study to measure how sentiment, topic and similarity affected review rankings.}
+\vspace{5pt}
+\project{InduSense – Industrial sensor anomaly detection}{PySpark, Delta Lake, scikit-learn}{Simulated 3,000 temperature, pressure and vibration readings. Used Isolation Forest to flag anomalies and a random forest classifier to distinguish normal readings from critical ones.}}
+\input{cv/template.tex}

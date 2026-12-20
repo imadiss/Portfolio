@@ -1,0 +1,84 @@
+% Compile with XeLaTeX from the portfolio root.
+\documentclass[a4paper]{article}
+\usepackage[top=4.8mm,bottom=7mm,left=13.4mm,right=13.4mm]{geometry}
+\usepackage{fontspec,graphicx,xcolor,hyperref}
+\setmainfont{calibri.ttf}[Path=C:/Windows/Fonts/,BoldFont=calibrib.ttf,ItalicFont=calibrii.ttf,BoldItalicFont=calibriz.ttf]
+\definecolor{heading}{HTML}{2F5496}
+\definecolor{ruleblue}{HTML}{1F3864}
+\definecolor{link}{HTML}{0563C1}
+\definecolor{ink}{HTML}{141414}
+\hypersetup{colorlinks,urlcolor=link,pdftitle={Aimad Assami – \role{}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{\par\vspace{9.5pt}{\color{heading}\fontsize{11.5}{13}\selectfont\bfseries\MakeUppercase{#1}\par}\vspace{1.5pt}{\color{ruleblue}\hrule height .8pt}\vspace{2pt}}
+\newcommand{\entry}[2]{\textbf{#1}\hfill\textbf{\textit{#2}}\par}
+\newcommand{\point}[1]{\par\hangindent=15pt\makebox[15pt]{•\hfill\hspace{3pt}}#1\par}
+\newcommand{\project}[3]{\textbf{#1}\par\textit{#2}\par\point{#3}}
+\newcommand{\skill}[2]{\textbf{#1}\enspace #2\par}
+\begin{document}
+\hyphenpenalty=10000\color{ink}\fontsize{10.5}{13.9}\selectfont
+\noindent\makebox[0pt][l]{\makebox[\linewidth][r]{\raisebox{-22.2mm}[0pt][0pt]{\includegraphics[width=22.2mm]{cv-photo.png}}}}%
+\begin{minipage}[t][22.2mm][c]{\linewidth}
+\centering
+{\fontsize{18}{19}\selectfont\bfseries AIMAD ASSAMI\par}
+\fontsize{9.5}{12}\selectfont
+\ifdefined\englishCV
+\textit{\role{} | 4–5 month engineering internship}\par
+Bourges, France | Open to relocation across France\par
+\else
+\textit{\role{} | Stage d’assistant ingénieur de 4 à 5 mois}\par
+Bourges, France | Mobilité nationale\par
+\fi
+\href{mailto:aimadassami@gmail.com}{\underline{aimadassami@gmail.com}} \enspace | \enspace
+\href{https://github.com/imadiss}{\underline{github.com/imadiss}} \enspace | \enspace
+\href{https://www.linkedin.com/in/aimad-assami}{\underline{linkedin.com/in/aimad-assami}}
+\end{minipage}
+\ifdefined\englishCV
+\par\raggedright
+\heading{Profile}
+\profile
+\heading{Education}
+\entry{Engineering degree in Information Security and Technology}{Sep 2026 – Jun 2028 (expected)}
+\textit{INSA Centre Val de Loire | Bourges, France | Dual degree with ENSA Khouribga, Morocco}\par\vspace{5pt}
+\entry{Engineering studies in Computer Science and Data Engineering}{2022–2026}
+\textit{ENSA Khouribga, Morocco}
+\heading{Technical skills}
+\skills
+\heading{Experience}
+\entry{Skoolution – Recommendation Systems Engineering Intern}{Jul – Aug 2026}
+\experience
+\vspace{5pt}
+\entry{DATAVERSE – Machine Learning Hackathon Competition Committee Lead}{2025}
+\point{Coordinated teams and coached participants on data preparation and model development.}
+\heading{Selected projects}
+\else
+\heading{Profil}
+\profile
+\heading{Formation}
+\entry{Diplôme d’ingénieur – Sécurité et Technologies Informatiques (STI)}{Depuis 09/2026}
+\textit{INSA Centre Val de Loire | Bourges | Double diplôme avec l’ENSA Khouribga, Maroc. Diplôme prévu en juin 2028.}\par\vspace{5pt}
+\entry{Diplôme d’ingénieur – Informatique et Ingénierie des données}{2022–2026}
+\textit{ENSA Khouribga, Maroc}
+\heading{Compétences techniques}
+\skills
+\heading{Expérience professionnelle}
+\entry{Skoolution – Stage en ingénierie des systèmes de recommandation}{07/2026 – 08/2026}
+\experience
+\vspace{5pt}
+\entry{DATAVERSE – Responsable du comité de compétition du hackathon de machine learning}{2025}
+\point{Coordonné les équipes et accompagné les participants dans la préparation des données et la modélisation.}
+\heading{Projets principaux}
+\fi
+\projects
+\heading{Certifications}
+AI Engineer for Data Scientists Associate – DataCamp\par
+\ifdefined\englishCV
+Data Scientist Associate – In progress
+\heading{Languages}
+English – Fluent | French – Fluent
+\else
+Data Scientist Associate – En cours
+\heading{Langues}
+Français courant | Anglais courant
+\fi
+\end{document}

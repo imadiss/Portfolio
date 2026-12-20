@@ -1,0 +1,20 @@
+\newcommand{\role}{AI Engineer}
+\newcommand{\profile}{Élève-ingénieur en 4e année, je recherche un stage en ingénierie de l’IA à partir du \textbf{5 avril 2027}. Je développe des systèmes de recherche documentaire et de recommandation. Mes travaux couvrent l’indexation, l’évaluation de la pertinence des résultats et l’intégration de modèles dans des services accessibles par API.}
+\newcommand{\skills}{
+\skill{IA générative}{RAG agentique, LangGraph, Model Context Protocol (MCP), Gemini, LangChain}
+\skill{Recherche d’information}{Embeddings, ChromaDB, BM25, fusion de classements (RRF), réordonnancement}
+\skill{Machine learning}{PyTorch, Transformers, scikit-learn, fine-tuning, MLflow}
+\skill{Développement}{Python, FastAPI, SQL, PostgreSQL, Kafka, Redis, architecture microservices}
+\skill{Tests et déploiement}{pytest, GitHub Actions, Git, Docker Compose, Linux}}
+\newcommand{\experience}{
+\point{Conçu le moteur de recommandation d’OFOQY avec ChromaDB. Ajusté le poids du profil, du niveau académique, de la distance et du budget dans le classement des formations.}
+\point{Séparé le calcul déterministe des scores de la génération d’explications en langage naturel avec LangGraph et un LLM.}
+\point{Déployé l’API FastAPI et PostgreSQL en local avec Docker Compose. Journalisé les requêtes, les temps de réponse et les échecs de génération pour faciliter le diagnostic.}}
+\newcommand{\projects}{
+\project{\href{https://github.com/imadiss/docops-rag}{DocOps – Assistant documentaire avec RAG agentique et serveur MCP}}{LangGraph, Gemini, IBM Granite, BM25, ChromaDB, Streamlit, pytest, GitHub Actions}{Indexé 276 pages de documentation Docker et FastAPI en 775 passages. Comparé six configurations de recherche. Sur le jeu de développement, la fusion RRF a porté le Hit@1 de 77,27\,\% à 86,36\,\%.}
+\point{Exposé quatre outils MCP en lecture seule. Conçu un graphe qui évalue les sources, reformule la requête si nécessaire et refuse de répondre lorsque les passages restent insuffisants.}
+\vspace{5pt}
+\project{Ingestion distribuée de documents et recherche hybride}{Python, Kafka, ChromaDB, Redis, BM25, cross-encoder}{Découplé la réception des PDF de leur traitement avec Kafka. Fusionné les résultats lexicaux et vectoriels, puis réordonné les passages par cross-encoder et mis les résultats en cache dans Redis.}
+\vspace{5pt}
+\project{Recherche sémantique et prédiction des meilleures ventes}{Spring Boot, FastAPI, Sentence-Transformers, React, MySQL}{Intégré deux services Python à une application de gestion des ventes pour classer les produits par similarité cosinus et prédire leur potentiel de vente.}}
+\input{cv/template.tex}

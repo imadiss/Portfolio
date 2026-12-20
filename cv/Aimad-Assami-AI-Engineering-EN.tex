@@ -1,0 +1,21 @@
+\newcommand{\englishCV}{}
+\newcommand{\role}{AI Engineer}
+\newcommand{\profile}{Fourth-year engineering student seeking an AI engineering internship starting \textbf{5 April 2027}. I build search and recommendation systems, evaluate how well they rank results, and integrate models into applications through APIs. My recent work includes an agentic RAG assistant and a read-only MCP server.}
+\newcommand{\skills}{
+\skill{Generative AI}{Agentic RAG, LangGraph, Model Context Protocol (MCP), Gemini, LangChain}
+\skill{Information retrieval}{Embeddings, ChromaDB, BM25, reciprocal rank fusion (RRF), reranking}
+\skill{Machine learning}{PyTorch, Transformers, scikit-learn, fine-tuning, MLflow}
+\skill{Development}{Python, FastAPI, SQL, PostgreSQL, Kafka, Redis, microservices}
+\skill{Testing and deployment}{pytest, GitHub Actions, Git, Docker Compose, Linux}}
+\newcommand{\experience}{
+\point{Built OFOQY’s course recommendation engine with ChromaDB. Tuned the weights for profile similarity, academic fit, distance and budget to refine the ranking.}
+\point{Kept scoring deterministic and used LangGraph and a language model to explain recommendations in plain language.}
+\point{Packaged FastAPI and PostgreSQL with Docker Compose. Logged requests, response times and explanation failures to help the team diagnose errors.}}
+\newcommand{\projects}{
+\project{\href{https://github.com/imadiss/docops-rag}{DocOps – Agentic RAG assistant and MCP server}}{LangGraph, Gemini, IBM Granite, BM25, ChromaDB, Streamlit, pytest, GitHub Actions}{Indexed 276 Docker and FastAPI documentation pages as 775 passages and evaluated six retrieval configurations. Combining keyword and vector rankings with RRF raised Hit@1 from 77.27\% to 86.36\% on the development set.}
+\point{Exposed four read-only MCP tools. Built a LangGraph workflow that assesses evidence, refines the query when needed and declines to answer if the sources remain insufficient.}
+\vspace{5pt}
+\project{Distributed document ingestion and hybrid search}{Python, Kafka, ChromaDB, Redis, BM25, cross-encoder}{Used Kafka to process incoming PDFs asynchronously. Combined keyword and vector search, reranked passages with a cross-encoder and cached results in Redis.}
+\vspace{5pt}
+\project{Semantic product search and best-seller prediction}{Spring Boot, FastAPI, Sentence-Transformers, React, MySQL}{Integrated two Python services into a sales platform to rank products by cosine similarity and predict whether an item would become a best seller.}}
+\input{cv/template.tex}

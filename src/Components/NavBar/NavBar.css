@@ -1,174 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-
-.NavBar{
-    display: flex;
-    justify-content: center;
-    position: fixed;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    width: 100%;
-    margin-bottom: 180px;
-    background: linear-gradient(to right, #014257, #01a0c6);
-    box-shadow: 0 2px 8px black;
+header {position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.brand {display:flex;align-items:center}
+.bar {height:80px;justify-content:space-between}
+.brand {font-weight:700;font-size:20px;letter-spacing:-.055em;gap:11px}
+.brand img {width:36px}
+nav {gap:clamp(23px,2.7vw,42px);font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--muted)}
+nav a {position:relative;padding:12px 0}
+nav a:hover,nav [aria-current] {color:var(--ink)}
+nav [aria-current]:after {content:"";position:absolute;bottom:2px;height:2px;left:0;right:0;background:var(--accent)}
+.menu {display:none}
+.nav-actions {display:flex;align-items:center;gap:12px}
+.theme-switch,.lang-switch {display:grid;place-items:center;width:41px;height:41px;border-radius:50%;border:1px solid var(--line)}
+.lang-switch {font-size:13px;font-weight:600;letter-spacing:.03em}
+.cv-short {display:none}
+.bar .resume {font-size:14px;min-height:41px;padding:0 16px;gap:10px;border:1px solid var(--stroke);flex-direction:row-reverse}
+.resume:hover,.theme-switch:hover,.lang-switch:hover {background:var(--panel)}
+@media(max-width:1100px){
+  .menu {display:block;margin-left:20px}
+  .nav-actions {margin-left:auto;gap:8px}
+  nav {display:none;position:absolute;inset:100% 0 auto;padding:15px 5% 25px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 16px 18px #1313100a}
+  nav.open {display:flex;flex-direction:column;align-items:start;gap:5px}
 }
-
-.NavBar ul{
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    padding-top: 5px;
-    width: 100%;
+@media(max-width:600px){
+  .bar {height:66px}
+  .brand {font-size:17px;gap:7px}
+  .brand img {width:29px}
+  .bar .resume {min-height:36px;padding:0 10px;gap:6px;font-size:12px}
+  .menu {margin-left:14px}
 }
-
-.pipe{
-    color: white;
-    font-family: 'outfit';
-    font-size: 15px;
+@media(max-width:600px){.theme-switch,.lang-switch {width:36px;height:36px}}
+@media(max-width:520px){.cv-label {display:none}.cv-short {display:inline}}
+@media(max-width:435px){.brand img {display:none}}
+@media(max-width:375px){.bar .resume svg {display:none}.menu {margin-left:8px}.brand {font-size:15px}}
+.menu {order:1}
+#cv-options {width:min(92%,530px)}
+#cv-options article {padding:clamp(20px,5vw,32px)}
+#cv-options h2 {font-size:28px;margin:0}
+#cv-options p {font-size:15px;margin:6px 0 22px}
+.cv-close {float:right;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line)}
+.cv-role {display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.cv-role:last-child {padding-bottom:0}
+.cv-role h3,.cv-role a {display:flex;align-items:center;gap:9px}
+.cv-role h3 {font-size:17px;margin:0}
+.cv-role h3 svg {color:var(--link)}
+.cv-role a {justify-content:center;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600}
+.cv-role a:hover,.cv-close:hover {background:var(--panel)}
+@media(max-width:540px){
+  .cv-role {grid-template-columns:1fr 1fr;row-gap:12px}
+  .cv-role h3 {grid-column:1/-1}
 }
-
-.items{
-    cursor: pointer;
-    color: white;
-    border-radius: 15px;
-    transition: 0.5s;
-    font-family: 'outfit';
-    font-size: 17px;
-    
-}
-
-.Current{
-    cursor: pointer;
-    color: white;
-    border-radius: 15px;
-    transition: 0.5s;
-    font-family: 'outfit';
-    transform: scale(1.02);
-    background-color: 	#00BFFF;
-    padding: 8px 20px 0px 20px;
-}
-
-.NavBar a{
-    text-decoration: none;
-    color: white;
-}
-
-.my-logo{
-    height: 70px;
-    padding-top: 5px;
-}
-
-.menu-open{
-    display: none;
-}
-
-.menu-close{
-    display: none;
-}
-
-@media(max-width:768px) {
-    
-    .menu-open{
-        display: block;
-        height: 10vw;
-        cursor: pointer;
-        margin-top: 6vw;
-        margin-left: auto;
-        margin-right: 5vw;
-    }
-
-    .menu-close{
-        display: block;
-        height: 7vw;
-        margin-top: 6vw;
-        margin-left: auto;
-        margin-right: 5.5vw;
-        cursor: pointer;
-    }
-
-    .NavBar{
-        background: none;
-        box-shadow: none;
-        position: absolute;
-        justify-content: end;
-    }
-
-
-
-
-    .NavBar ul{
-        position: fixed;
-        display: none;
-        flex-direction: column;
-        align-items: start;
-        justify-content: start;
-        gap: 7vw;
-        margin-left: auto;
-        height: 100vh;
-        width: 30vh;
-        margin-top: 0;
-        top: 0;
-        margin-right: 0;
-        background: linear-gradient(to right, #014257, #01a0c6);
-        box-shadow: 0 2px 8px black;
-        animation: slideLeft 0.4s ease-out forwards;
-    }
-
-    @keyframes slideLeft {
-        from{
-            transform: translateX(100%);
-        }
-
-        to{
-            transform: translateX(0%);
-        }
-    }
-
-    .slideRight{
-        animation: slideRight 1s ease-out forwards;
-    }
-
-    @keyframes slideRight {
-        from {
-            transform: translateX(0%);
-        }
-
-        to{
-            transform: translateX(100%);
-        }
-    }
-
-
-
-    .NavBar li{
-        white-space: nowrap;
-    }
-
-    .pipe{
-        display: none;
-    }
-
-    .my-logo{
-        display: none;
-        margin-right: auto;
-        height: 10vw;
-    }
-
-    .items{
-        font-size: 5vw;
-        padding-left: 5vw;
-    }
-
-    .Current{
-        border-radius: 15px 0 15px 15px;
-        padding-bottom: 10px;
-        padding-right: 100vh;
-        font-size: 5vw;
-    }
-
-
-}
-
-

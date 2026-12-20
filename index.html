@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="src/assets/images/logo_portfolio.png" />
+    <link rel="icon" href="/mark.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aimad ASSAMI</title>
+    <meta name="description" content="Aimad Assami, AI and data engineering student in Bourges, France. Explore my projects in information retrieval, machine learning and data systems." />
+    <meta name="theme-color" content="#faf9f5" />
+    <script>
+      let theme
+      try { theme = localStorage.getItem('portfolio-theme') } catch {}
+      if (theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark'
+        document.querySelector('meta[name="theme-color"]').content = '#171916'
+      }
+    </script>
+    <title>Aimad Assami | AI &amp; Data Engineering</title>
   </head>
   <body>
     <div id="root"></div>

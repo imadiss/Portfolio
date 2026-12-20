@@ -1,0 +1,21 @@
+\newcommand{\englishCV}{}
+\newcommand{\role}{Data Analyst}
+\newcommand{\profile}{Fourth-year engineering student seeking a data analysis internship starting \textbf{5 April 2027}. I clean and validate data with Python and SQL, define metrics and build Power BI dashboards. My projects include tracking industrial sensor alerts and identifying products that customers frequently buy together.}
+\newcommand{\skills}{
+\skill{Data analysis}{SQL, PostgreSQL, MySQL, Spark SQL, Python, pandas, NumPy}
+\skill{Business intelligence}{Power BI, DAX, interactive filters, key performance indicators, Plotly, Matplotlib}
+\skill{Data quality}{Deduplication, missing data handling, outlier detection using Z-scores and the interquartile range}
+\skill{Statistics}{Exploratory analysis, Pearson and Spearman correlations, chi-square tests, association rules}
+\skill{Data preparation}{ETL, PySpark, Delta Lake, Jupyter, Git}}
+\newcommand{\experience}{
+\point{Explored OFOQY’s data to identify criteria for course selection. Combined distance, budget, profile similarity and academic requirements into a weighted score.}
+\point{Adjusted the weights and generated plain-language explanations to help users understand the rankings.}
+\point{Recorded requests, recommendations and explanation failures in PostgreSQL. Documented the ranking logic and request tracking process in a technical report for the team.}}
+\newcommand{\projects}{
+\project{InduSense – Industrial sensor monitoring dashboard}{Power BI, DAX, Spark SQL, PySpark, Delta Lake}{Processed 3,000 simulated temperature, vibration and pressure readings across five sites. Organized the data into three Delta Lake layers and imported Spark SQL results into Power BI via CSV.}
+\point{Built a five-page interactive report and calculated the alert rate in DAX to compare sites and machines.}
+\vspace{5pt}
+\project{Market basket analysis}{Python, pandas, mlxtend, Apriori}{Analyzed approximately 1,360 baskets across 303 products. Extracted 50 association rules with at least 75\% confidence and compared lift to identify products purchased together more often than expected.}
+\vspace{5pt}
+\project{Exploratory analysis of cardiovascular data}{Python, pandas, SciPy, Plotly, Matplotlib}{Analyzed 1,319 records across 11 variables. Measured a correlation of 0.59 between systolic and diastolic blood pressure and built interactive charts of correlations and risk group distributions.}}
+\input{cv/template.tex}

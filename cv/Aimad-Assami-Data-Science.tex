@@ -1,0 +1,20 @@
+\newcommand{\role}{Data Scientist}
+\newcommand{\profile}{Élève-ingénieur en 4e année, je recherche un stage en data science à partir du \textbf{5 avril 2027}. Mes projets portent sur la détection de fraudes, le traitement automatique des langues et la recommandation. Je compare les modèles en tenant compte du déséquilibre des classes et des conséquences des erreurs de prédiction.}
+\newcommand{\skills}{
+\skill{Programmation}{Python, pandas, NumPy, SciPy, SQL, PostgreSQL}
+\skill{Modélisation}{Régression logistique, SVM, forêts aléatoires, XGBoost, CatBoost, clustering, PyTorch}
+\skill{Évaluation}{Validation croisée stratifiée, GridSearchCV, précision, rappel, F1, AUC-ROC, MLflow}
+\skill{Traitement du langage}{TF-IDF, Word2Vec, FastText, Sentence-Transformers, LDA, BERTopic}
+\skill{Outils}{scikit-learn, imbalanced-learn, Jupyter, Streamlit, Plotly, Git, Docker}}
+\newcommand{\experience}{
+\point{Exploré les données de la plateforme OFOQY pour construire un moteur de recommandation de formations à partir de la similarité des profils, des prérequis académiques, de la distance et du budget.}
+\point{Ajusté les poids des quatre critères par itérations pour affiner le classement. Conservé un score déterministe et vérifiable, puis généré des explications en langage naturel avec LangGraph.}
+\point{Exposé le modèle de classement via FastAPI et enregistré les requêtes et recommandations dans PostgreSQL.}}
+\newcommand{\projects}{
+\project{Détection de fraudes par carte de crédit}{Python, scikit-learn, XGBoost, SMOTE, MLflow, Streamlit}{Comparé la régression logistique, les forêts aléatoires et XGBoost sur des données déséquilibrées. Sur le jeu de test, XGBoost a détecté 85 fraudes sur 98, avec 87\,\% de rappel, 59\,\% de précision et une AUC-ROC de 0,98.}
+\point{Analysé l’importance des variables et développé une interface de scoring à trois niveaux de risque avec import CSV.}
+\vspace{5pt}
+\project{Analyse du sentiment et recommandation d’avis clients}{Python, scikit-learn, Sentence-Transformers, BERTopic, MLflow}{Comparé cinq représentations de textes en anglais, français et darija. Optimisé trois classifieurs par validation croisée stratifiée et mesuré par ablation l’apport du sentiment, du thème et de la similarité au classement des avis.}
+\vspace{5pt}
+\project{InduSense – Détection d’anomalies sur des capteurs industriels}{PySpark, Delta Lake, scikit-learn}{Simulé 3\,000 mesures de température, de pression et de vibration. Utilisé Isolation Forest pour repérer les anomalies et une forêt aléatoire pour distinguer les mesures normales des mesures critiques.}}
+\input{cv/template.tex}

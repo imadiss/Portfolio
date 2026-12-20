@@ -1,187 +1,247 @@
-import React from 'react'
+import { frenchProjects } from './catalog.fr'
+import { useLanguage } from '../../language'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ArrowRight, ArrowLeft, Github, X } from 'lucide-react'
+import { projects, categories } from './catalog'
+import { DocOps, MiniSGBD } from './EngineeringStudies'
+import Artwork from './Artwork'
 import './Projects.css'
 
-import python from '../../assets/images/python.png'
-import C from '../../assets/images/C.png'
-import javafx from '../../assets/images/javafx.png'
-import mysql from '../../assets/images/mysql.png'
-import sklearn from '../../assets/images/sklearn.png'
-import django from '../../assets/images/django.png'
-import pgsql from '../../assets/images/pgsql.png'
-import html from '../../assets/images/HTML.png'
-import css from '../../assets/images/CSS.png'
-import js from '../../assets/images/js.png'
-import pandas from '../../assets/images/pandas.png'
-import tensorflow from '../../assets/images/tensorflow.png'
-import opencv from '../../assets/images/opencv.png'
-import spring from '../../assets/images/spring.png'
-import fastapi from '../../assets/images/fastapi.png'
-import mui from '../../assets/images/MUI.png'
-import react from '../../assets/images/react.png'
-import spark from '../../assets/images/spark.png'
-import delta from '../../assets/images/delta.png'
-import powerbi from '../../assets/images/powerbi.png'
-import pytorch from '../../assets/images/pytorch.png'
-import huggingface from '../../assets/images/huggingface.png'
-import hadoop from '../../assets/images/hadoop.png'
+const dashboards = [
+  ['vibration', 'Vibration', 'The five machines with the most variable vibration readings, alongside mean vibration and standard deviation.'],
+  ['alerts', 'Alerts', 'Critical alerts by sensor type and site, with a breakdown by machine.'],
+  ['temperature', 'Temperature', 'Average temperature by site and machine, with an indicator for critical alerts.'],
+  ['pressure', 'Pressure', 'Hourly pressure trends by site and the volume of incoming measurements.'],
+  ['tables', 'Tables', 'Detailed measurement counts and aggregate statistics by site and machine.']
+]
 
-
-function Projects() {
-  return (
-    <section id='Projects' className='Projects'>
-      <h5 className='Projects-title'>Projects</h5>
-
-      <div className="Projects-items">
-
-        <div className="item">
-          <h5>Image Processing</h5>
-          <p>
-            Utilized Python and the Matplotlib library to perform digital image manipulation. Key techniques included grayscale conversion, luminosity and contrast adjustment, and image rotation.
-          </p>
-          <div className="logos">
-            <img src={python} alt="Python" title="Python" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Football Match Ticket Reservation</h5>
-          <p>
-            Developed a dynamic web application using Django and MySQL, enabling users to reserve, cancel, and view match tickets.
-          </p>
-          <div className="logos">
-            <img src={django} alt="Django" title="Django" />
-            <img src={mysql} alt="MySQL" title="MySQL" />
-            <img src={html} alt="HTML" title="HTML" />
-            <img src={css} alt="CSS" title="CSS" />
-            <img src={js} alt="JavaScript" title="JavaScript" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Sentiment Analysis Model</h5>
-          <p>
-            Built a Django-based web application to classify text sentiment using machine learning with TF-IDF and Scikit-learn.
-          </p>
-          <div className='logos'>
-            <img src={django} alt="Django" title="Django" />
-            <img src={pandas} alt="Pandas" title="Pandas" />
-            <img src={sklearn} alt="Scikit-learn" title="Scikit-learn" />
-            <img src={pgsql} alt="PostgreSQL" title="PostgreSQL" />
-            <img src={html} alt="HTML" title="HTML" />
-            <img src={css} alt="CSS" title="CSS" />
-            <img src={js} alt="JavaScript" title="JavaScript" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Sales Management</h5>
-          <p>
-            Desktop application using JavaFX for managing sales, generating statistics, and exporting reports.
-          </p>
-          <div className="logos">
-            <img src={javafx} alt="JavaFX" title="JavaFX" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Toxic Text Analyzer</h5>
-          <p>
-            Django web app to detect and classify toxic comments using ML and transformer embeddings.
-          </p>
-          <div className='logos'>
-            <img src={django} alt="Django" title="Django" />
-            <img src={pandas} alt="Pandas" title="Pandas" />
-            <img src={sklearn} alt="Scikit-learn" title="Scikit-learn" />
-            <img src={html} alt="HTML" title="HTML" />
-            <img src={css} alt="CSS" title="CSS" />
-            <img src={js} alt="JavaScript" title="JavaScript" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Age & Gender Detection (CNN)</h5>
-          <p>
-            Deep learning computer vision system predicting age group and gender from facial images using CNNs and TensorFlow.
-          </p>
-          <div className="logos">
-            <img src={python} alt="Python" title="Python" />
-            <img src={pandas} alt="Pandas" title="Pandas" />
-            <img src={opencv} alt="OpenCV" title="OpenCV" />
-            <img src={tensorflow} alt="TensorFlow" title="TensorFlow" />
-          </div>
-        </div>
-
-      
-
-      <div className="item">
-        <h5>AI-Powered Sales Management Platform</h5>
-        <p>
-            Designed and developed a full-stack sales management platform combining enterprise backend development with AI services. Built the core business system using Spring Boot to manage products, transactions, and sales operations. Developed AI microservices with FastAPI to power semantic product search and best-seller prediction using machine learning. Created interactive dashboards and analytics visualizations with React and MUI. This project demonstrates expertise in backend architecture, microservices, AI integration, and data-driven decision systems.
-        </p>
-        <div className="logos">
-            <img src={spring} alt="Spring Boot" title="Spring Boot" />
-            <img src={fastapi} alt="FastAPI" title="FastAPI" />
-            <img src={react} alt="React" title="React" />
-            <img src={mui} alt="Material UI" title="Material UI" />
-            <img src={mysql} alt="MySQL" title="MySQL" />
-            <img src={python} alt="Python" title="Python" />
-        </div>
-       </div>
-
-       <div className="item">
-        <h5>Industrial IoT Data Lakehouse (Big Data Engineering)</h5>
-        <p>
-            Built a Big Data Lakehouse system simulating real-time industrial IoT sensor streams. Developed Python-based simulators generating continuous JSON data for temperature, vibration, and pressure sensors. Designed a PySpark pipeline to ingest raw Data Lake files, validate and transform semi-structured data, and store it in an optimized Delta Lake architecture partitioned by site and sensor type. Performed large-scale analytics using Spark SQL to compute operational KPIs such as anomaly alerts, vibration variability, and hourly pressure trends. Created interactive decision dashboards in Power BI to support industrial monitoring and data-driven maintenance.
-        </p>
-        <div className="logos">
-            <img src={python} alt="Python" title="Python" />
-            <img src={spark} alt="Apache Spark" title="Apache Spark" />
-            <img src={delta} alt="Delta Lake" title="Delta Lake" />
-            <img src={powerbi} alt="Power BI" title="Power BI" />
-        </div>
-       </div>
-
-       <div className="item">
-        <h5>Masked / Unmasked Face Detection (CBAM CNN)</h5>
-        <p>
-          Built a face recognition system using a CNN architecture designed from scratch in PyTorch, enhanced with CBAM (Convolutional Block Attention Module) to improve feature extraction by focusing on the most informative spatial and channel regions. The model generates discriminative embeddings for identity recognition from an enrolled dataset and performs classification between masked and unmasked faces under real-world conditions.
-        </p>
-        <div className="logos">
-          <img src={python} alt="Python" title="Python" />
-          <img src={pytorch} alt="PyTorch" title="PyTorch" />
-          <img src={opencv} alt="OpenCV" title="OpenCV" />
-        </div>
+function InduSense(){
+  const { t, fr } = useLanguage()
+  const [index, setIndex] = useState(0)
+  const [file, name, description] = dashboards[index]
+  const url = '/indusense/' + file + '.jpg'
+  return <>
+    <figure className="dashboard">
+      <figcaption>{t('report')}</figcaption>
+      <div role="group" aria-label={t('reportPage')}>
+        {dashboards.map(([id,label],i) =>
+          <button key={id} aria-pressed={i===index} onClick={()=>setIndex(i)}>{t(label)}</button>
+        )}
       </div>
-
-        <div className="item">
-          <h5>Darija Text Summarization</h5>
-          <p>
-            Developed an NLP pipeline for automatic text summarization in Darija by collecting and cleaning raw data through web scraping and preprocessing techniques. Fine-tuned Transformer-based models from Hugging Face to generate coherent and context-aware summaries in Moroccan dialect, improving performance through experimentation on tokenization strategies, dataset balancing, and model optimization.
-          </p>
-          <div className="logos">
-            <img src={python} alt="Python" title="Python" />
-            <img src={huggingface} alt="Hugging Face" title="Hugging Face" />
-            <img src={pytorch} alt="PyTorch" title="PyTorch" />
-          </div>
-        </div>
-
-        <div className="item">
-          <h5>Hadoop Cluster Data Processing (Distributed Big Data System)</h5>
-          <p>
-            Designed and deployed a Hadoop cluster composed of one master node and two slave nodes to process large-scale datasets in a distributed environment. Implemented MapReduce-based data processing workflows to extract statistical insights from large files, followed by aggregation and transformation steps. Performed analytical processing to generate KPIs and built visual dashboards for data interpretation and decision-making.
-          </p>
-          <div className="logos">
-            <img src={hadoop} alt="Hadoop" title="Hadoop" />
-            <img src={python} alt="Python" title="Python" />
-            <img src={powerbi} alt="Power BI" title="Power BI" />
-          </div>
-        </div>
-        
-       </div>
-
-
-    </section>
-  )
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        <img src={url} alt={fr ? 'Tableau Power BI · ' + t(name) : name + ' dashboard in Power BI'}/>
+        <span className="text-link">{t('fullSize')} <ArrowUpRight size={16}/></span>
+      </a>
+      <p aria-live="polite">{t(description)}</p>
+    </figure>
+    <h3>{t('sensors')}</h3>
+    <p>{t('indusenseData')}</p>
+    <h3>{t('anomalies')}</h3>
+    <p>{t('indusenseML')}</p>
+  </>
 }
 
-export default Projects
+function Timetables(){
+  const { t } = useLanguage()
+  return <>
+    <a href="/timetables/home.png" target="_blank" rel="noopener noreferrer">
+      <img src="/timetables/home.png" alt={t('ensaHome')}/>
+    </a>
+    <h3>{t('schedule')}</h3>
+    <p>{t('scheduleRoles')}</p>
+    <a href="/timetables/lookup.png" target="_blank" rel="noopener noreferrer">
+      <img src="/timetables/lookup.png" alt={t('ensaForm')}/>
+    </a>
+    <p>{t('scheduleDB')}</p>
+  </>
+}
+
+function AtlasEleven(){
+  const { t, fr } = useLanguage()
+  const [hours, setHours] = useState(12)
+  const rate = hours > 12 ? 1 : 0.5
+  return <>
+    <h3>{t('standings')}</h3>
+    <p>{t('standingsDetail')}</p>
+    <h3>{t('cancellation')}</h3>
+    <p>{t('refundRules')}</p>
+    <figure className="refund-demo">
+      <figcaption>{t('refundExample')}</figcaption>
+      <label>{t('hoursBefore')}
+        <input type="range" min="1" max="24" value={hours}
+          aria-valuetext={hours + (fr ? ' h avant le coup d’envoi' : ' hours before kickoff')}
+          onChange={event=>setHours(event.target.valueAsNumber)}/>
+      </label>
+      <output>{hours}{t('beforeKickoff')} {rate * 200} {t('refundAmount')}{rate * 100}%)</output>
+    </figure>
+  </>
+}
+
+function Hadoop(){
+  const { t } = useLanguage()
+  return <>
+    <h3>{t('coordinator')}</h3>
+    <p>{t('hadoopSetup')}</p>
+    <h3>{t('aggregation')}</h3>
+    <p>{t('mapReduce')}</p>
+    <p>{t('merge')} <code>hdfs dfs -getmerge</code> {t('plot')}</p>
+    <a href="/hadoop/movielens.png" target="_blank" rel="noopener noreferrer">
+      <img src="/hadoop/movielens.png" alt={t('movieChart')}/>
+    </a>
+    <a href="/hadoop/genome.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="/hadoop/genome.jpg" alt={t('genomeChart')}/>
+    </a>
+  </>
+}
+
+// Aggregate counts only. Rows group diastolic pressure, columns group systolic pressure.
+const pressureBands = [
+  ['80+', 42, 176, 173],
+  ['60–79', 332, 265, 78],
+  ['<60', 187, 48, 18]
+]
+
+function HeartAnalysis(){
+  const { t, fr } = useLanguage()
+  const [percent, setPercent] = useState(false)
+  return <>
+    <h3>{t('clinicalData')}</h3>
+    <p>{t('clinicalCleaning')}</p>
+    <figure className="benchmark pressure">
+      <figcaption>{t('distribution')}</figcaption>
+      <div role="group" aria-label={t('units')}>
+        <button aria-pressed={!percent} onClick={()=>setPercent(false)}>{t('count')}</button>
+        <button aria-pressed={percent} onClick={()=>setPercent(true)}>{t('share')}</button>
+      </div>
+      <p>{t('axes')}</p>
+      <table aria-label={t(percent ? 'Percentage of all records' : 'Number of records')}>
+        <thead><tr><th scope="col">mmHg</th><th scope="col">&lt;120</th><th scope="col">120–149</th><th scope="col">150+</th></tr></thead>
+        <tbody>{pressureBands.map(([band,...values])=>
+          <tr key={band}><th scope="row">{band}</th>{values.map((value,i)=>
+            <td key={i} style={{backgroundColor:'rgba(244,81,36,' + value/650 + ')'}}>
+              {percent ? (value*100/1319).toLocaleString(fr ? 'fr-FR' : 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (fr ? ' %' : '%') : value}
+            </td>)}</tr>)}</tbody>
+      </table>
+      <p>{t('intervals')}</p>
+    </figure>
+    <h3>{t('relationships')}</h3>
+    <p>{t('correlations')}</p>
+    <p>{t('heatmap')}</p>
+  </>
+}
+
+const caseStudies = {
+  DocOps, 'Mini-SGBD': MiniSGBD, InduSense, 'ENSA Timetables': Timetables,
+  'Atlas Eleven': AtlasEleven, 'Distributed Hadoop Cluster': Hadoop,
+  'Heart Attack Risk Analysis': HeartAnalysis
+}
+
+function localized(project, fr){
+  return fr ? { ...project, ...frenchProjects[project.title] } : project
+}
+
+function TechnologyList({tools}){
+  return <span className="technologies">
+    {tools.split(' · ').map(tool => <span key={tool}>{tool}</span>)}
+  </span>
+}
+
+function ProjectDialog({project, collection, category, onSelect, onClose}){
+  const { t, fr } = useLanguage()
+  const dialog = useRef(null)
+  const Study = caseStudies[project.title]
+  const entry = localized(project, fr)
+  const position = collection.indexOf(project)
+  const total = collection.length
+  useEffect(() => {
+    dialog.current.showModal()
+  }, [])
+
+  function move(direction){
+    dialog.current.scrollTop = 0
+    onSelect(collection[(position + direction + total) % total])
+  }
+
+  function handleKeys(event){
+    if(total < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest('input, textarea, select, [contenteditable], [role="group"]')) return
+    if(event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+      event.preventDefault()
+      move(event.key === 'ArrowLeft' ? -1 : 1)
+    }
+  }
+
+  return <dialog ref={dialog} aria-labelledby="project-title" onClose={onClose}
+    onKeyDown={handleKeys}
+    onClick={event => { if(event.target === event.currentTarget) dialog.current.close() }}>
+    <article>
+      <div className="project-bar">
+        {total > 1 && <>
+          <button aria-label={t('Previous project')} aria-keyshortcuts="ArrowLeft" onClick={()=>move(-1)}><ArrowLeft size={18}/></button>
+          <button aria-label={t('Next project')} aria-keyshortcuts="ArrowRight" onClick={()=>move(1)}><ArrowRight size={18}/></button>
+        </>}
+        <span className="project-position" aria-live="polite" aria-atomic="true">
+          <span>{category === 'All' && !fr ? 'All projects' : t(category)}</span>
+          <b>{position+1} / {total}</b>
+          <span className="sr-only">{entry.title}</span>
+        </span>
+        <button className="close" aria-label={t('closeProject')} onClick={()=>dialog.current.close()}><X size={19}/></button>
+        <span className="project-progress" aria-hidden="true" style={{width:(position+1)/total*100+'%'}}/>
+      </div>
+      <small>{entry.label || project.categories.map(t).join(' · ')}{entry.status && ' · ' + entry.status}</small>
+      <h2 id="project-title">{entry.title}</h2>
+      <p>{entry.summary}</p>
+      <ol className="pipeline" aria-label={t('workflow')}>
+        {entry.flow.map((step,i)=><li key={step}>
+          {i > 0 && <ArrowRight size={16} aria-hidden="true"/>}
+          <span>{step}</span>
+        </li>)}
+      </ol>
+      {Study ? <Study/> : <><p>{entry.detail}</p>{entry.more && <p>{entry.more}</p>}</>}
+      <TechnologyList tools={entry.tools}/>
+      {project.repository && <a className="btn primary" href={project.repository} target="_blank" rel="noopener noreferrer">
+        <Github size={18}/>{fr ? 'Voir le dépôt GitHub' : 'View GitHub repository'}<ArrowUpRight size={16}/>
+      </a>}
+    </article>
+  </dialog>
+}
+
+export default function Projects(){
+  const { t, fr } = useLanguage()
+  const [category, setCategory] = useState('Featured')
+  const [selected, select] = useState(null)
+  const featured = category === 'Featured'
+  const visible = projects.filter(project => featured ? project.featured :
+    category === 'All' || project.categories.includes(category))
+
+  return <section id="Projects" className="wrap block">
+    <div className="section-title">
+      <h2>{t('Projects')}</h2>
+      <span className="count" aria-live="polite">{visible.length} {t('of')} {projects.length} {t('projectCount')}</span>
+    </div>
+    <div className="filters" role="group" aria-label={t('filters')}>
+      {categories.map(filter => <button key={filter} aria-pressed={category===filter}
+        aria-controls="project-list" onClick={()=>setCategory(filter)}>
+        {filter==='All' && !fr ? 'All projects' : t(filter)}
+      </button>)}
+    </div>
+    <div className={featured ? 'cards featured' : 'cards'} id="project-list">
+      {visible.map((project,position) => {
+        const index = projects.indexOf(project)
+        const entry = localized(project, fr)
+        return <button key={project.title} className="card" data-tone={position%3}
+          data-index={String(position+1).padStart(2,'0')} aria-haspopup="dialog" onClick={()=>select(project)}>
+          <Artwork index={index}/>
+          {entry.status && <span className="project-status">{entry.status}</span>}
+          <span className="card-copy">
+            <strong>{entry.title}<ArrowUpRight size={21}/></strong>
+            <span className="card-summary">{entry.summary}</span>
+            <TechnologyList tools={entry.tools}/>
+          </span>
+        </button>
+      })}
+    </div>
+    {selected && <ProjectDialog project={selected} collection={visible} category={category}
+      onSelect={select} onClose={()=>select(null)}/>}
+  </section>
+}

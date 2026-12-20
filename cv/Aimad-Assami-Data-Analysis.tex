@@ -1,0 +1,20 @@
+\newcommand{\role}{Data Analyst}
+\newcommand{\profile}{Élève-ingénieur en 4e année, je recherche un stage en analyse de données à partir du \textbf{5 avril 2027}. Je prépare et contrôle les données avec Python et SQL, puis je construis des indicateurs et des tableaux de bord Power BI. J’ai notamment analysé les alertes de capteurs industriels et les habitudes d’achat de consommateurs.}
+\newcommand{\skills}{
+\skill{Analyse et requêtes}{SQL, PostgreSQL, MySQL, Spark SQL, Python, pandas, NumPy}
+\skill{Business intelligence}{Power BI, DAX, indicateurs, filtres interactifs, Plotly, Matplotlib}
+\skill{Qualité des données}{Déduplication, valeurs manquantes, détection des valeurs aberrantes par Z-score et IQR}
+\skill{Statistiques}{Analyse exploratoire, corrélations de Pearson et Spearman, tests du khi-deux, règles d’association}
+\skill{Préparation des données}{ETL, PySpark, Delta Lake, Jupyter, Git}}
+\newcommand{\experience}{
+\point{Exploré les données d’OFOQY pour identifier les critères de choix d’une formation. Combiné la proximité géographique, le budget, le profil et les prérequis académiques dans un score pondéré.}
+\point{Ajusté les pondérations et généré des explications en langage naturel pour rendre le classement compréhensible.}
+\point{Enregistré les requêtes, les recommandations et les échecs de génération dans PostgreSQL. Documenté les règles de classement et le suivi des requêtes dans un rapport destiné à l’équipe.}}
+\newcommand{\projects}{
+\project{InduSense – Tableau de bord de suivi des capteurs industriels}{Power BI, DAX, Spark SQL, PySpark, Delta Lake}{Traité 3\,000 mesures simulées de température, de vibration et de pression sur cinq sites. Préparé les données en trois couches dans Delta Lake, puis alimenté Power BI à partir des exports CSV de Spark SQL.}
+\point{Conçu un rapport interactif de cinq pages et calculé le taux d’alerte en DAX pour comparer les sites et les machines.}
+\vspace{5pt}
+\project{Analyse des paniers d’achat}{Python, pandas, mlxtend, Apriori}{Analysé environ 1\,360 paniers et 303 produits. Extrait 50 règles d’association avec une confiance d’au moins 75\,\%, puis comparé leur lift pour identifier les produits fréquemment achetés ensemble.}
+\vspace{5pt}
+\project{Analyse exploratoire de données cardiovasculaires}{Python, pandas, SciPy, Plotly, Matplotlib}{Analysé 1\,319 dossiers et 11 variables. Mesuré une corrélation de 0,59 entre les pressions systolique et diastolique. Présenté les corrélations et les répartitions par niveau de risque dans des graphiques interactifs.}}
+\input{cv/template.tex}

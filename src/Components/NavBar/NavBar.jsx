@@ -1,81 +1,117 @@
-import React, { useRef, useState } from 'react'
-import './NavBar.css'
-import logo from '../../assets/images/logo_portfolio.png'
-import menu_open from '../../assets/images/menu_open.png'
-import menu_close from '../../assets/images/menu_close.png'
+import { useLanguage } from '../../language'
+import { useEffect, useRef, useState } from 'react'
+import { Download, Menu, X, BrainCircuit, ChartNoAxesCombined, ScatterChart, Moon, Sun } from 'lucide-react'
 
-const NavBar = () => {
+const links = ['Home', 'Projects', 'Experience', 'About', 'Contact']
+const resumes = [
+  { role: 'AI Engineering', icon: BrainCircuit, file: 'Aimad-Assami-AI-Engineering' },
+  { role: 'Data Science', icon: ScatterChart, file: 'Aimad-Assami-Data-Science' },
+  { role: 'Data Analysis', icon: ChartNoAxesCombined, file: 'Aimad-Assami-Data-Analysis' }
+]
+const languages = [
+  {code:'en', name:'English', suffix:'-EN'},
+  {code:'fr', name:'Français', suffix:''}
+]
 
-    const [menu, setMenu] = useState("Home")
-
-    const menuRef = useRef()
-
-    const ManageMenu = () =>{
-
-        if(menuRef.current.style.display=="flex"){
-            menuRef.current.style.animation = "slideRight 0.5s ease-out forwards";
-
-            setTimeout(() => {
-                menuRef.current.style.display = "none";
-                menuRef.current.classList.remove("slideRight"); 
-                document.getElementsByClassName("menu-open")[0].style.display="block"
-            }, 500);
-        }
-
-        else{
-            menuRef.current.style.display="flex"
-            document.getElementsByClassName("menu-open")[0].style.display="none"
-            menuRef.current.style.animation = "slideLeft 0.5s ease-out forwards";
-        }
-    }
-
-    window.addEventListener("scroll", () => {
-        const scrollPos = window.scrollY;
-
-        const sections = [
-            { section: document.getElementById("Home"), nav: document.getElementById("navHome") },
-            { section: document.getElementById("AboutMe"), nav: document.getElementById("navAboutMe") },
-            { section: document.getElementById("Skills"), nav: document.getElementById("navSkills") },
-            { section: document.getElementById("Projects"), nav: document.getElementById("navProjects") },
-            { section: document.getElementById("Contact"), nav: document.getElementById("navContact") },
-        ];
-
-        sections.forEach(({ section, nav }) => {
-            const top = section.offsetTop - 250;
-            const bottom = top + section.offsetHeight;
-            
-            if (scrollPos >= top && scrollPos < bottom) {
-            sections.forEach(({ nav }) => {
-                nav.classList.remove("Current");
-                nav.classList.add("items");
-            });
-            nav.classList.add("Current");
-            nav.classList.remove("items");
-            }
-        });
-    });
-    
-
-    
-
-  return (
-    <nav className="NavBar">
-        <img src={logo} className='my-logo'></img>
-        <img src={menu_open} alt="" className='menu-open' onClick={() => ManageMenu()} />
-        <ul ref={menuRef}>
-            <img src={menu_close} alt="" className='menu-close' onClick={() => ManageMenu()} />
-            <li className={menu=="Home" ? "Current" : "items"} onClick={()=> setMenu("Home")} id='navHome'><a href="#">Home</a></li>
-            <li className='pipe'>|</li>
-            <li className={menu=="About" ? "Current" : "items"} onClick={()=> setMenu("About")} id='navAboutMe' > <a href="#AboutMe">About Me</a></li>
-            <li className='pipe'>|</li>
-            <li className={menu=="Skills" ? "Current" : "items"} onClick={()=> setMenu("Skills")} id='navSkills' ><a href="#Skills">Skills</a></li>
-            <li className='pipe'>|</li>
-            <li className={menu=="Projects" ? "Current" : "items"} onClick={()=> setMenu("Projects")} id='navProjects' ><a href="#Projects">Projects</a></li>
-            <li className='pipe'>|</li>
-            <li className={menu=="Contacts" ? "Current" : "items"} onClick={()=> setMenu("Contacts")} id="navContact" > <a href="#Contact">Contacts</a></li>
-        </ul>
-    </nav>
-  )
+function ThemeButton(){
+  const { t } = useLanguage()
+  const [dark, setDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark')
+  function toggle(){
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#faf9f5' : '#171916'
+    setDark(!dark)
+    try { localStorage.setItem('portfolio-theme', theme) } catch { /* Storage may be disabled. */ }
+  }
+  return <button className="theme-switch" aria-label={t('dark')} aria-pressed={dark}
+    title={t(dark ? 'Switch to light theme' : 'Switch to dark theme')} onClick={toggle}>
+    {dark ? <Sun size={19}/> : <Moon size={19}/>}
+  </button>
 }
 
-export default NavBar
+export default function NavBar(){
+  const { t, fr, switchLanguage } = useLanguage()
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('Home')
+  const menu = useRef(null)
+  const chooser = useRef(null)
+
+  useEffect(() => {
+    const sections = links.map(id => document.getElementById(id))
+    function update(){
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 135).at(-1)
+      setActive(bottom ? 'Contact' : current?.id || 'Home')
+    }
+    update()
+    window.addEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  function dismiss(event){
+    if (open && event.key === 'Escape') {
+      setOpen(false)
+      menu.current.focus()
+    }
+  }
+
+  return <>
+  <header onKeyDown={dismiss} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+  }}>
+    <div className="wrap bar" onClick={event => {
+      if (event.target.closest('a')) setOpen(false)
+    }}>
+      <a className="brand" href="#Home">
+        <img src="/mark.svg" alt="" width="36"/>Aimad Assami
+      </a>
+      <button ref={menu} className="menu" aria-label={t('menu')} aria-controls="links"
+        aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? <X/> : <Menu/>}
+      </button>
+      <nav className={open ? 'open' : ''} id="links" aria-label={t('main')}>
+        {links.map(id => <a key={id} href={'#'+id} aria-current={active === id ? 'location' : undefined}>
+          {t(id)}
+        </a>)}
+      </nav>
+      <div className="nav-actions">
+        <ThemeButton/>
+        <button className="lang-switch" lang={fr ? 'en' : 'fr'}
+          aria-label={fr ? 'Switch to English' : 'Passer en français'}
+          title={fr ? 'Switch to English' : 'Passer en français'} onClick={switchLanguage}>
+          {fr ? 'EN' : 'FR'}
+        </button>
+        <button className="btn resume" aria-label={t('download')} aria-haspopup="dialog" aria-controls="cv-options"
+          onClick={() => { setOpen(false); chooser.current.showModal() }}>
+          <Download size={16}/><span className="cv-label">{t('download')}</span><span className="cv-short">CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog ref={chooser} id="cv-options" aria-labelledby="cv-title"
+    onClick={event => { if (event.target === event.currentTarget) chooser.current.close() }}>
+    <article>
+      <button className="cv-close" aria-label={t('closeCV')} onClick={()=>chooser.current.close()}><X size={20}/></button>
+      <h2 id="cv-title">{t('download')}</h2>
+      <p>{t('chooseCV')}</p>
+      {resumes.map(resume =>
+        <div className="cv-role" key={resume.file}>
+          <h3><resume.icon size={20}/>{t(resume.role)}</h3>
+          {languages.map(lang =>
+            <a key={lang.code} href={'/' + resume.file + lang.suffix + '.pdf'} download
+              hrefLang={lang.code} aria-label={t(resume.role) + ' CV · ' + lang.name}
+              onClick={()=>chooser.current.close()}>
+              <span lang={lang.code}>{lang.name}</span><Download size={15}/>
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  </dialog>
+  </>
+}

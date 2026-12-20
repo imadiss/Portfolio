@@ -1,150 +1,29 @@
-.HeroSection h1{
-    color: #00BFFF;
-    font-size: 60px;
-    font-family: 'outfit';
-    white-space: nowrap;
-    overflow: hidden;
-    padding-right: 0;
-    animation: typing 2s steps(14) forwards, blink 1s step-end infinite;
-    border-right: 1px solid;
-    margin: 0;
+.intro {display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(74px,6.6vw,104px) 0}
+.status {display:flex;align-items:center;gap:11px;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:-.01em}
+.status:before {content:"";background:#21865b;border-radius:50%;width:8px;height:8px;margin-left:4px;box-shadow:0 0 0 4px #21865b18}
+h1 {font-size:clamp(54px,6.45vw,91px);line-height:1.04;letter-spacing:-.077em;margin:25px 0 12px -0.045em}
+h1 span {color:var(--accent)}
+.role {color:var(--ink);font-weight:500;font-size:clamp(22px,2.15vw,32px);line-height:1.22;letter-spacing:-.045em}
+.bio .summary {max-width:510px;width:94%;margin:22px 0 28px;font-size:clamp(16px,1.26vw,18px)}
+.actions,.details,.details span {display:flex;align-items:center}
+.actions {gap:28px;flex-wrap:wrap}
+@media(max-width:380px){
+  .bio .actions {gap:12px}
+  .bio .actions .btn {padding:0 12px;font-size:14px}
+  .bio .actions .text-link svg {display:none}
 }
-
-@keyframes typing {
-      from {
-        width: 0;
-      }
-      to {
-        width: 14ch;
-      }
-    }
-
-@keyframes blink {
-50% {
-    border-color: transparent;
-    }
+.details {margin-top:32px;gap:22px}
+.details span {border-left:1px solid var(--line);padding-left:22px;gap:7px;font-size:14px;color:var(--muted)}
+.landscape {width:105%;margin-left:-2%;height:auto}
+@media(max-width:800px){
+  .intro {grid-template-columns:1fr;padding:48px 0 26px;gap:28px}
+  h1 {font-size:clamp(40px,12.5vw,77px);margin:20px 0 8px}
+  .role {font-size:clamp(19px,5.7vw,28px)}
+  .bio .summary {width:100%;margin:17px 0 23px}
+  .actions {gap:22px}
+  .actions .text-link {font-size:14px}
+  .details {margin-top:26px;gap:17px}
+  .details span {padding-left:17px;font-size:13px}
+  .status {font-size:13px}
+  .landscape {width:min(100%,480px);margin:auto}
 }
-
-.description-hero1{
-    color: #ffffff;
-    font-family: 'outfit';
-    font-size: 30px;
-    text-align: left;
-    padding-left: 0;
-    margin: 0;
-    padding-bottom: 10px;
-}
-
-.description-hero2{
-    color: #ffffff;
-    font-family: 'outfit';
-    font-size: 18px;
-    text-align: left;
-    padding-left: 0;
-    margin: 0;
-    padding-bottom: 10px;
-}
-
-.download-resume{
-    border-style: none;
-    color: #00BFFF;
-    background-color: black;
-    border: 2px solid white;
-    border-radius: 50px;
-    padding: 15px;
-    font-family: 'outfit';
-    font-size: 18px;
-    font-weight: 500;
-    margin-top: 30px;
-    transition: 0.5s;
-}
-
-.download-resume:hover{
-    border-style: none;
-    color: #00BFFF;
-    background-color: white;
-    border: 2px solid white;
-    cursor: pointer;
-    transform: scale(1.05);
-}
-
-
-
-.me{
-    height: 300px;
-    border-radius: 100%;
-    padding-top: 0;
-}
-
-.HeroSection{
-    display: flex;
-    justify-content: center;
-    gap: 200px; 
-    margin-left: 100px;
-    padding-top: 50px;
-    margin-top: 200px;
-}
-
-.logo{
-    display: none;
-}
-
-@media(max-width:768px){
-    .HeroSection{
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 10vw;
-        margin-top: 0;
-        margin-left: 0;
-        padding-top: 0vw;
-    }
-
-    .HeroSection h1{
-        font-size: 8vw;
-    }
-
-    .right_hero{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 5vw;
-    }
-
-    .resume{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .download-resume{
-        font-size: 4vw;
-    }
-
-    .description-hero1{
-        text-align: center;
-        font-size: 5vw;
-    }
-
-    .description-hero2{
-        text-align: center;
-        font-size: 3.5vw;
-    }
-
-    .me{
-        height: 50vw;
-    }
-
-    .logo{
-        display: block;
-        height: 10vw;
-        margin-top: 0;
-        margin-right: auto;
-        top: 0;
-    }
-
-}
-
-

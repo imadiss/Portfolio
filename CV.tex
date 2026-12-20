@@ -1,0 +1,63 @@
+% Compile with XeLaTeX from the portfolio root.
+\documentclass[a4paper]{article}
+\usepackage[top=4.8mm,bottom=7mm,left=13.4mm,right=13.4mm]{geometry}
+\usepackage{fontspec,graphicx,xcolor,hyperref}
+\setmainfont{calibri.ttf}[Path=C:/Windows/Fonts/,BoldFont=calibrib.ttf,ItalicFont=calibrii.ttf,BoldItalicFont=calibriz.ttf]
+\definecolor{heading}{HTML}{2F5496}
+\definecolor{ruleblue}{HTML}{1F3864}
+\definecolor{link}{HTML}{0563C1}
+\definecolor{ink}{HTML}{141414}
+\hypersetup{colorlinks,urlcolor=link,pdftitle={Aimad Assami – IA et ingénierie des données}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{\par\vspace{9.5pt}{\color{heading}\fontsize{11.5}{13}\selectfont\bfseries\MakeUppercase{#1}\par}\vspace{1.5pt}{\color{ruleblue}\hrule height .8pt}\vspace{2pt}}
+\newcommand{\entry}[2]{\textbf{#1}\hfill\textbf{\textit{#2}}\par}
+\newcommand{\point}[1]{\par\hangindent=15pt\makebox[15pt]{•\hfill\hspace{3pt}}#1\par}
+\newcommand{\project}[3]{\textbf{#1}\par\textit{Technologies : #2}\par\point{#3}}
+\begin{document}
+\hyphenpenalty=10000\color{ink}\fontsize{10.5}{14.1}\selectfont
+\noindent\makebox[0pt][l]{\makebox[\linewidth][r]{\raisebox{-22.2mm}[0pt][0pt]{\includegraphics[width=22.2mm]{cv-photo.png}}}}%
+\begin{minipage}[t][22.2mm][c]{\linewidth}
+\centering
+{\fontsize{18}{19}\selectfont\bfseries AIMAD ASSAMI\par}
+\fontsize{9.5}{12}\selectfont
+\textit{IA et ingénierie des données | Stage d’assistant ingénieur de 4 à 5 mois}\par
+Bourges, France | Mobilité nationale\par
+\href{mailto:aimadassami@gmail.com}{\underline{aimadassami@gmail.com}} \enspace | \enspace
+\href{https://github.com/imadiss}{\underline{github.com/imadiss}} \enspace | \enspace
+\href{https://www.linkedin.com/in/aimad-assami}{\underline{linkedin.com/in/aimad-assami}}
+\end{minipage}
+\heading{Profil}
+Élève-ingénieur en 4e année en double diplôme à l’INSA Centre Val de Loire et à l’ENSA Khouribga, je recherche un stage de 4 à 5 mois à partir du 5 avril 2027. Chez Skoolution, j’ai conçu un moteur de recommandation de formations. Mes projets portent sur la recherche documentaire, l’analyse de textes multilingues et le traitement de données en temps réel.
+\heading{Formation}
+\entry{Diplôme d’ingénieur – Sécurité et Technologies Informatiques (STI)}{Depuis 09/2026}
+\textit{INSA Centre Val de Loire | Bourges | Double diplôme avec l’ENSA Khouribga, Maroc. Diplôme prévu en juin 2028.}\par\vspace{5pt}
+\entry{Diplôme d’ingénieur – Informatique et Ingénierie des données}{2022–2026}
+\textit{ENSA Khouribga, Maroc}
+\heading{Compétences techniques}
+\textbf{Programmation :} Python (pandas, NumPy), SQL (PostgreSQL, MySQL), Java, JavaScript\par
+\textbf{Machine learning :} scikit-learn, PyTorch, XGBoost, classification, clustering, évaluation de modèles\par
+\textbf{NLP et IA générative :} Transformers, RAG, LangGraph, recherche hybride, ChromaDB, BERTopic\par
+\textbf{Ingénierie des données et visualisation :} ETL, PySpark, Delta Lake, Power BI, Plotly\par
+\textbf{Outils :} FastAPI, Docker, Git, GitHub Actions, pytest, MLflow, Linux
+\heading{Expérience professionnelle}
+\entry{Stagiaire – Ingénierie d’un système de recommandation de formations – Skoolution}{07/2026 – 08/2026}
+\textit{Technologies : Python, FastAPI, ChromaDB, LangGraph, PostgreSQL, Docker}\par
+\point{Conçu le moteur de recommandation d’OFOQY. Ajusté les poids des critères de profil, de niveau académique, de distance et de budget pour affiner le classement des formations.}
+\point{Séparé le calcul déterministe des scores de la génération d’explications en langage naturel avec LangGraph et un LLM.}
+\point{Exposé le moteur via FastAPI, journalisé les requêtes dans PostgreSQL et conteneurisé les services avec Docker Compose.}
+\vspace{5pt}
+\entry{Responsable du comité de compétition, Hackathon de Machine Learning – DATAVERSE}{2025}
+\point{Coordonné les équipes et accompagné les participants dans la préparation des données et la modélisation.}
+\heading{Projets principaux}
+\project{DocOps – Assistant documentaire pour Docker et FastAPI}{Python, LangGraph, Gemini, IBM Granite, ChromaDB, BM25, pytest}{Indexé 276 pages en 775 passages et comparé six configurations de recherche. Sur le jeu de développement, la fusion des classements lexical et vectoriel a fait passer le Hit@1 de 77,27\,\% à 86,36\,\%.}
+\vspace{5pt}
+\project{Analyse multilingue d’avis clients}{Python, scikit-learn, BERTopic, MLflow}{Comparé des modèles de classification du sentiment en anglais, français et darija. Identifié les thèmes récurrents et formulé des recommandations à partir des principales sources d’insatisfaction.}
+\vspace{5pt}
+\project{Lakehouse pour l’IoT industriel}{Python, PySpark, Delta Lake, Power BI}{Traité des données de capteurs en temps réel dans un pipeline organisé en couches bronze, silver et gold. Connecté les tables du lakehouse à des tableaux de bord Power BI.}
+\heading{Certifications}
+AI Engineer for Data Scientists Associate – DataCamp\par
+Data Scientist Associate | En cours
+\heading{Langues}
+Français courant, anglais courant
+\end{document}
