@@ -103,7 +103,7 @@ export default function NavBar(){
         <div className="cv-role" key={resume.file}>
           <h3><resume.icon size={20}/>{t(resume.role)}</h3>
           {languages.map(lang =>
-            <a key={lang.code} href={'/' + resume.file + lang.suffix + '.pdf'} download
+            <a key={lang.code} href={'./' + resume.file + lang.suffix + '.pdf'} download
               hrefLang={lang.code} aria-label={t(resume.role) + ' CV · ' + lang.name}
               onClick={()=>chooser.current.close()}>
               <span lang={lang.code}>{lang.name}</span><Download size={15}/>

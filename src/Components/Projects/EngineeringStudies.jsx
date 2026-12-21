@@ -70,13 +70,13 @@ export function DocOps(){
     <p>{t('mcp')}</p>
     <dl className="mcp-tools">{tools.map(([name,description])=>
       <div key={name}><dt><code>{name}</code></dt><dd>{t(description)}</dd></div>)}</dl>
-    <a href="/docops-mcp.png" target="_blank" rel="noopener noreferrer">
-      <img src="/docops-mcp.png" loading="lazy" alt={t('mcpAlt')}/>
+    <a href="./docops-mcp.png" target="_blank" rel="noopener noreferrer">
+      <img src="./docops-mcp.png" loading="lazy" alt={t('mcpAlt')}/>
     </a>
     <h3>{t('routing')}</h3>
     <p>{t('agent')}</p>
-    <a href="/docops.png" target="_blank" rel="noopener noreferrer">
-      <img src="/docops.png" alt={t('docopsAlt')}/>
+    <a href="./docops.png" target="_blank" rel="noopener noreferrer">
+      <img src="./docops.png" alt={t('docopsAlt')}/>
     </a>
     <figure className="benchmark">
       <figcaption>{t('evaluation')}</figcaption>

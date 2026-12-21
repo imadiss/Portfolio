@@ -19,7 +19,7 @@ function InduSense(){
   const { t, fr } = useLanguage()
   const [index, setIndex] = useState(0)
   const [file, name, description] = dashboards[index]
-  const url = '/indusense/' + file + '.jpg'
+  const url = './indusense/' + file + '.jpg'
   return <>
     <figure className="dashboard">
       <figcaption>{t('report')}</figcaption>
@@ -44,13 +44,13 @@ function InduSense(){
 function Timetables(){
   const { t } = useLanguage()
   return <>
-    <a href="/timetables/home.png" target="_blank" rel="noopener noreferrer">
-      <img src="/timetables/home.png" alt={t('ensaHome')}/>
+    <a href="./timetables/home.png" target="_blank" rel="noopener noreferrer">
+      <img src="./timetables/home.png" alt={t('ensaHome')}/>
     </a>
     <h3>{t('schedule')}</h3>
     <p>{t('scheduleRoles')}</p>
-    <a href="/timetables/lookup.png" target="_blank" rel="noopener noreferrer">
-      <img src="/timetables/lookup.png" alt={t('ensaForm')}/>
+    <a href="./timetables/lookup.png" target="_blank" rel="noopener noreferrer">
+      <img src="./timetables/lookup.png" alt={t('ensaForm')}/>
     </a>
     <p>{t('scheduleDB')}</p>
   </>
@@ -85,11 +85,11 @@ function Hadoop(){
     <h3>{t('aggregation')}</h3>
     <p>{t('mapReduce')}</p>
     <p>{t('merge')} <code>hdfs dfs -getmerge</code> {t('plot')}</p>
-    <a href="/hadoop/movielens.png" target="_blank" rel="noopener noreferrer">
-      <img src="/hadoop/movielens.png" alt={t('movieChart')}/>
+    <a href="./hadoop/movielens.png" target="_blank" rel="noopener noreferrer">
+      <img src="./hadoop/movielens.png" alt={t('movieChart')}/>
     </a>
-    <a href="/hadoop/genome.jpg" target="_blank" rel="noopener noreferrer">
-      <img src="/hadoop/genome.jpg" alt={t('genomeChart')}/>
+    <a href="./hadoop/genome.jpg" target="_blank" rel="noopener noreferrer">
+      <img src="./hadoop/genome.jpg" alt={t('genomeChart')}/>
     </a>
   </>
 }
